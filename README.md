@@ -6,12 +6,16 @@
 <h1 align="center">⚡ FFUF Master Academy</h1>
 
 <p align="center">
-  A structured, hands-on learning platform for mastering FFUF — from web fuzzing fundamentals to advanced content discovery and authorized web security assessments.
+  <strong>Learn. Practice. Understand. Master.</strong>
+</p>
+
+<p align="center">
+  A structured, hands-on learning platform for mastering FFUF (Fuzz Faster U Fool) — from fundamental web fuzzing concepts to advanced content discovery and authorized web security assessments.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
-  <img src="https://img.shields.io/badge/Open%20Source-Yes-success.svg" alt="Open Source">
+  <img src="https://img.shields.io/badge/Status-v1.0.0-blue.svg" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/Documentation-Markdown-blue.svg" alt="Markdown">
   <img src="https://img.shields.io/badge/Focus-Web%20Security-red.svg" alt="Web Security">
   <img src="https://img.shields.io/badge/Learning-Hands--On-orange.svg" alt="Hands-On Learning">
@@ -19,92 +23,195 @@
 
 ---
 
+## 📖 About the Project
+
+**FFUF Master Academy** is an open-source educational platform designed to provide a structured and practical learning experience for FFUF.
+
+The academy combines technical documentation, guided lessons, practical labs, quizzes, reference materials, and penetration testing workflows into a progressive curriculum.
+
+Rather than focusing only on command memorization, it emphasizes understanding FFUF's functionality, HTTP request behavior, FUZZ keyword placement, wordlist selection, response analysis, filtering techniques, and practical web content discovery.
+
+Whether you are beginning your web security journey or expanding your penetration testing knowledge, the academy provides a structured path for continuous learning.
+
+## ✨ Key Features
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3>📘 Structured Learning</h3>
+      Progressive lessons covering FFUF fundamentals, command syntax, configuration, and advanced fuzzing techniques.
+    </td>
+    <td>
+      <h3>⚡ Command Reference</h3>
+      A practical cheat sheet covering frequently used FFUF commands, options, and workflows.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🌐 Web Fuzzing Techniques</h3>
+      Detailed materials for directory discovery, file fuzzing, parameter discovery, virtual host discovery, and API endpoint enumeration.
+    </td>
+    <td>
+      <h3>🔎 Matcher & Filter Analysis</h3>
+      Learn how matchers and filters work, compare response attributes, and reduce false positives.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🧪 Hands-on Labs</h3>
+      Guided exercises designed to reinforce practical skills in controlled web application environments.
+    </td>
+    <td>
+      <h3>❓ Quizzes & Final Exam</h3>
+      Knowledge assessments, answer explanations, and a comprehensive final examination.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🛡️ Pentesting Workflows</h3>
+      Structured reconnaissance, web enumeration, fuzzing, finding validation, and reporting workflows.
+    </td>
+    <td>
+      <h3>🤖 AI Learning Assistant</h3>
+      Interactive learning support for FFUF concepts, commands, labs, output analysis, and troubleshooting.
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🤖 AI Learning Assistant
 
 <p align="center">
-  <img src="Assets/Screenshots/01_FFUF_Academy_Overview.png" alt="FFUF Master Academy AI Assistant" width="850">
+  <img src="Assets/Screenshots/01_FFUF_Academy_Overview.png" alt="FFUF Master Academy AI Assistant" width="650">
 </p>
 
 <p align="center">
-  **Learn FFUF with an interactive AI instructor.**
+  <strong>Your interactive companion throughout the FFUF learning journey.</strong>
 </p>
 
 <p align="center">
   <a href="https://chatgpt.com/plugins/plugins_6b11a66acd1c8191a1d74c28e35bda0d">
-    <img src="https://img.shields.io/badge/Launch-FFUF%20Master%20Academy-00b8d9?style=for-the-badge&logo=openai&logoColor=white" alt="Launch FFUF Master Academy">
+    <img src="https://img.shields.io/badge/Launch-AI%20Learning%20Assistant-74aa9c?style=for-the-badge&logo=openai&logoColor=white" alt="Launch FFUF Master Academy">
   </a>
 </p>
 
-The FFUF Master Academy assistant is designed to support the repository's learning journey. It can explain web fuzzing concepts, walk through FFUF commands, analyze command output, guide lab exercises, and reinforce learning through interactive instruction.
+The AI Learning Assistant complements the academy's documentation and practical exercises.
 
-**What you can do with the assistant:**
-- Learn FFUF from the beginning.
-- Understand commands, flags, and configuration options.
-- Explore FUZZ keywords, wordlists, and payload injection.
-- Practice directory, file, parameter, header, and API fuzzing.
-- Understand matchers, filters, and response analysis.
-- Get guidance while completing academy labs.
-- Analyze FFUF commands and their output step by step.
-- Review concepts and troubleshoot learning exercises.
+It can help learners:
+
+- Understand FFUF concepts and web fuzzing fundamentals.
+- Explore commands, parameters, and configuration options.
+- Understand FUZZ keyword placement and fuzzing modes.
+- Select appropriate wordlists for different discovery tasks.
+- Interpret HTTP responses, matchers, and filters.
+- Work through academy labs step by step.
+- Analyze command output and troubleshoot errors.
+- Reinforce knowledge through interactive explanations.
 
 ---
 
-## 📖 About
-
-**FFUF Master Academy** is an open-source educational project dedicated to teaching FFUF through structured documentation, practical exercises, technical references, quizzes, and penetration testing workflows.
-
-FFUF (Fuzz Faster U Fool) is a fast web fuzzer commonly used for discovering web content and testing different parts of HTTP requests.
-
-This academy goes beyond command memorization. It focuses on understanding how web fuzzing works, how FFUF processes input sources, how HTTP responses should be interpreted, and how to conduct structured and responsible web security assessments.
-
-The curriculum progresses from beginner fundamentals to advanced fuzzing techniques, practical labs, automation, and professional assessment workflows.
-
-## ✨ Features
-
-- 📘 **Structured Course** — A progressive learning path covering FFUF fundamentals, architecture, HTTP concepts, command structure, and advanced features.
-- ⚡ **Cheat Sheet** — A quick reference for frequently used FFUF commands, flags, fuzzing techniques, and workflows.
-- 🔍 **Web Content Discovery** — Detailed lessons covering directory, file, extension, parameter, API, and virtual-host discovery.
-- 🧠 **Advanced Fuzzing Techniques** — Explore Clusterbomb, Pitchfork, Sniper, recursive fuzzing, encoders, and custom input providers.
-- 🎯 **Matcher & Filter Reference** — Understand response matching, filtering, autocalibration, and noise reduction.
-- 🧪 **Hands-on Labs** — Guided practical exercises covering basic fuzzing, request manipulation, advanced techniques, and real-world workflows.
-- ❓ **Quizzes & Final Exam** — Knowledge checks, answer explanations, and a comprehensive final assessment.
-- 🛡️ **Pentesting Methodology** — Reconnaissance, web enumeration, fuzzing workflows, finding validation, evidence collection, and reporting.
-- 📚 **Reference Library** — Technical references for commands, CLI flags, input options, request configuration, authentication, proxies, and output formats.
-- 🤖 **AI Learning Assistant** — An interactive assistant that helps learners understand concepts and work through the curriculum.
-- 📊 **Visual Learning** — Screenshots, diagrams, command examples, and workflow illustrations.
-- ⚙️ **Automation** — Practical Bash and Python automation, JSON output processing, and automated reporting workflows.
-
 ## 📸 Academy Preview
 
-<p align="center">
-  <strong>FFUF Cheat Sheet</strong><br>
-  <img src="Assets/Screenshots/06_FFUF_Cheat_Sheet.png" alt="FFUF Cheat Sheet Preview" width="850">
-</p>
+Explore some of the learning materials and practical resources included in the academy.
 
-<p align="center">
-  <strong>Academy Lesson Interface</strong><br>
-  <img src="Assets/Screenshots/02_Academy_Lesson_Interface.png" alt="FFUF Academy Lesson Interface" width="850">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Academy Overview</strong><br><br>
+      <img src="Assets/Screenshots/01_FFUF_Academy_Overview.png" width="100%" alt="FFUF Master Academy Overview">
+    </td>
+    <td align="center" width="50%">
+      <strong>Lesson Interface</strong><br><br>
+      <img src="Assets/Screenshots/02_Academy_Lesson_Interface.png" width="100%" alt="FFUF Academy Lesson Interface">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>HTB Web Enumeration Lab</strong><br><br>
+      <img src="Assets/Screenshots/03_HTB_Web_Enumeration_Lab.png" width="100%" alt="HTB Web Enumeration Lab">
+    </td>
+    <td align="center" width="50%">
+      <strong>Final Exam Questions</strong><br><br>
+      <img src="Assets/Screenshots/04_Final_Exam_Questions.png" width="100%" alt="FFUF Final Exam Questions">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Answer Explanations</strong><br><br>
+      <img src="Assets/Screenshots/05_Answer_Explanations.png" width="100%" alt="FFUF Answer Explanations">
+    </td>
+    <td align="center" width="50%">
+      <strong>FFUF Cheat Sheet</strong><br><br>
+      <img src="Assets/Screenshots/06_FFUF_Cheat_Sheet.png" width="100%" alt="FFUF Cheat Sheet">
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <strong>Hands-on Lab — HTB Web Enumeration</strong><br>
-  <img src="Assets/Screenshots/03_HTB_Web_Enumeration_Lab.png" alt="HTB Web Enumeration Lab" width="850">
-</p>
+---
 
-<p align="center">
-  <strong>Final Exam</strong><br>
-  <img src="Assets/Screenshots/04_Final_Exam_Questions.png" alt="FFUF Final Exam Questions" width="850">
-</p>
+## 🗺️ Learning Path
 
-<p align="center">
-  <strong>Answer Key & Explanations</strong><br>
-  <img src="Assets/Screenshots/05_Answer_Explanations.png" alt="FFUF Answer Explanations" width="850">
-</p>
+The academy follows a progressive learning journey, taking learners from foundational knowledge to practical web fuzzing and assessment workflows.
 
-<p align="center">
-  <strong>AI Learning Assistant</strong><br>
-  <img src="Assets/Screenshots/01_FFUF_Academy_Overview.png" alt="FFUF AI Learning Assistant" width="850">
-</p>
+```text
+                   CHEAT SHEET
+                       │
+                       ▼
+                   FUNDAMENTALS
+                       │
+                       ▼
+                  CORE CONCEPTS
+                       │
+                       ▼
+                FUZZING TECHNIQUES
+                       │
+                       ▼
+              MATCHERS & FILTERS
+                       │
+                       ▼
+                ADVANCED FUZZING
+                       │
+                       ▼
+                  HANDS-ON LABS
+                       │
+                       ▼
+                     QUIZZES
+                       │
+                       ▼
+               PENTESTING WORKFLOWS
+                       │
+                       ▼
+                   FINAL EXAM
+                       │
+                       ▼
+               AI-ASSISTED LEARNING
+```
+
+## 📚 Curriculum Overview
+
+| Learning Area | Topics |
+|---|---|
+| Fundamentals | FFUF introduction, installation, configuration, and basic syntax |
+| Core Usage | Target URLs, FUZZ keyword placement, HTTP methods, headers, and request bodies |
+| Fuzzing Techniques | Directory, file, extension, parameter, API, and virtual host discovery |
+| Wordlists | Wordlist selection, organization, filtering, and effective usage |
+| Matchers & Filters | Status codes, response size, word count, line count, and regular expressions |
+| Advanced Usage | Recursion, multiple fuzzing positions, encoding, rate limiting, and calibration |
+| Output Analysis | JSON output, result interpretation, validation, and false-positive reduction |
+| Practical Assessment | Reconnaissance, web enumeration, fuzzing workflows, validation, and reporting |
+
+## 🧪 Learning & Assessment
+
+The academy combines multiple learning methods to reinforce understanding and practical skills.
+
+- **Lessons:** Understand concepts through structured technical documentation.
+- **Reference Materials:** Quickly review commands, options, matchers, filters, and fuzzing techniques.
+- **Labs:** Apply knowledge through guided practical exercises.
+- **Quizzes:** Evaluate understanding after completing learning sections.
+- **Answer Keys:** Review answers and explanations.
+- **Final Exam:** Assess knowledge across the academy curriculum.
+- **Pentest Resources:** Practice organizing authorized web security assessments.
 
 ---
 
@@ -113,80 +220,34 @@ The curriculum progresses from beginner fundamentals to advanced fuzzing techniq
 ```text
 FFUF-MasterAcademy/
 │
+├── .github/
+│
 ├── 01_Cheat_Sheet/
-│   ├── FFUF_Cheat_Sheet.md
-│   └── README.md
+│   └── Quick FFUF command reference
 │
 ├── 02_Course/
-│   ├── 01_Introduction.md
-│   ├── 02_Web_Application_and_HTTP_Basics.md
-│   ├── ...
-│   ├── 35_Real_World_Fuzzing_Workflows.md
-│   └── README.md
+│   └── Structured FFUF learning curriculum
 │
 ├── 03_FFUF/
-│   ├── Part_01_Introduction/
-│   ├── Part_02_Architecture/
-│   ├── Part_03_Core_Concepts/
-│   ├── Part_04_Advanced_Features/
-│   ├── Part_05_Labs/
-│   └── README.md
+│   └── Detailed FFUF technical lessons
 │
 ├── 04_Reference/
-│   ├── 01_FFUF_Commands.md
-│   ├── 02_FFUF_CLI_Flags.md
-│   ├── ...
-│   ├── 18_Scraper_Reference.md
-│   └── README.md
+│   └── Technical reference materials
 │
 ├── 05_Labs/
-│   ├── Part_01_Basic_Fuzzing/
-│   ├── Part_02_Web_Enumeration/
-│   ├── Part_03_Request_Fuzzing/
-│   ├── Part_04_Advanced_Fuzzing/
-│   ├── Part_05_Real_World/
-│   ├── Part_06_CTF_and_HTB/
-│   ├── Part_07_Operational_Security/
-│   ├── Part_08_Automation/
-│   └── README.md
+│   └── Practical guided exercises
 │
 ├── 06_Quizzes/
-│   ├── Part_01_Fundamentals/
-│   ├── Part_02_Web_Enumeration/
-│   ├── Part_03_Request_Fuzzing/
-│   ├── Part_04_Advanced_Features/
-│   ├── Part_05_Real_World/
-│   ├── Part_06_Automation/
-│   ├── Part_07_Final_Exam/
-│   └── README.md
+│   └── Quizzes, answer keys, and final exam
 │
 ├── 07_Pentest/
-│   ├── 01_Reconnaissance.md
-│   ├── 02_Web_Enumeration.md
-│   ├── 03_FFUF_Workflow.md
-│   ├── 04_Advanced_Fuzzing.md
-│   ├── 05_Finding_Validation.md
-│   ├── 06_Reporting.md
-│   ├── README.md
-│   └── Resources/
+│   └── Web penetration testing workflows and resources
 │
 ├── Assets/
 │   ├── Banner/
-│   │   └── repository-banner.png
 │   ├── Diagrams/
-│   │   ├── 01_FFUF_Architecture.png
-│   │   ├── 02_FFUF_Execution_Workflow.png
-│   │   ├── 03_HTTP_Request_Response_Lifecycle.png
-│   │   ├── 04_Matcher_and_Filter_Architecture.png
-│   │   └── 05_FFUF_Pentest_Methodology.png
 │   ├── Logos/
-│   │   └── logo.png
 │   └── Screenshots/
-│
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   ├── workflows/
-│   └── pull_request_template.md
 │
 ├── .gitignore
 ├── .markdownlint.json
@@ -198,115 +259,85 @@ FFUF-MasterAcademy/
 └── SECURITY.md
 ```
 
+## 🚀 Project Roadmap
+
+The roadmap outlines the planned evolution of FFUF Master Academy.
+
+### v1.0.0 — Foundation
+
+<sub>Initial academy release</sub>
+
+- [x] Structured learning curriculum
+- [x] FFUF cheat sheet
+- [x] Core technical documentation
+- [x] Fuzzing technique references
+- [x] Matcher and filter documentation
+- [x] Practical lab exercises
+- [x] Quizzes and answer keys
+- [x] Final examination
+- [x] Pentesting methodology and resources
+- [x] AI Learning Assistant
+- [x] Repository documentation and contribution guidelines
+
+### v1.1.0 — Content Expansion
+
+<sub>Planned improvements</sub>
+
+- [ ] Expand practical fuzzing scenarios
+- [ ] Add more advanced parameter discovery exercises
+- [ ] Improve troubleshooting materials
+- [ ] Expand command examples and explanations
+- [ ] Add additional diagrams and visual walkthroughs
+
+### v1.2.0 — Advanced Learning
+
+<sub>Planned improvements</sub>
+
+- [ ] Advanced multi-position fuzzing scenarios
+- [ ] More complex API discovery labs
+- [ ] Advanced response analysis exercises
+- [ ] Expanded automation and reporting examples
+- [ ] Additional CTF-style challenges
+
+### v2.0.0 — Interactive Academy
+
+<sub>Long-term vision</sub>
+
+- [ ] Interactive documentation website
+- [ ] Browser-based learning experience
+- [ ] Interactive quizzes and progress tracking
+- [ ] Expanded practical challenge environment
+- [ ] Video-based learning materials
+
+*Roadmap items represent development goals and may change as the project evolves.*
+
 ---
-
-## 🗺️ Learning Path
-
-The academy follows a progressive learning sequence:
-
-```text
-          Cheat Sheet
-               │
-               ▼
-          Fundamentals
-               │
-               ▼
-        FFUF Core Concepts
-               │
-               ▼
-       HTTP & Request Fuzzing
-               │
-               ▼
-        Advanced Features
-               │
-               ▼
-          Reference Study
-               │
-               ▼
-         Hands-on Labs
-               │
-               ▼
-             Quizzes
-               │
-               ▼
-       Real-World Scenarios
-               │
-               ▼
-       Pentesting Workflows
-               │
-               ▼
-           Final Exam
-               │
-               ▼
-       AI-Assisted Learning
-```
-
-## 📚 What You'll Learn
-
-| Area | Topics |
-|---|---|
-| Fundamentals | FFUF purpose, installation, architecture, and command structure |
-| HTTP Basics | HTTP requests, responses, methods, headers, cookies, and status codes |
-| Core Usage | Target URLs, FUZZ keywords, payload injection, and wordlists |
-| Content Discovery | Directory, file, extension, and hidden resource discovery |
-| Request Fuzzing | Header, cookie, POST body, JSON, and HTTP method fuzzing |
-| Parameter Discovery | GET and POST parameter name and value fuzzing |
-| Virtual Hosts | Virtual-host discovery and Host header fuzzing |
-| Advanced Features | Clusterbomb, Pitchfork, Sniper, recursion, and encoders |
-| Response Analysis | Matchers, filters, autocalibration, and false-positive reduction |
-| Configuration | Authentication, proxies, request templates, and execution settings |
-| Automation | Bash, Python, bulk fuzzing, JSON processing, and reporting |
-| Assessment | Reconnaissance, enumeration, validation, evidence, and reporting |
-
-## 🎓 Learning & Assessment
-
-The academy combines theory and practice to help learners measure their progress.
-
-- **Course Lessons:** Build a strong understanding of FFUF and web fuzzing.
-- **Technical Documentation:** Explore FFUF architecture, internals, and advanced capabilities.
-- **Reference Materials:** Quickly review commands, flags, and configuration options.
-- **Hands-on Labs:** Apply concepts in controlled training environments.
-- **Quizzes:** Test knowledge after learning sections.
-- **Answer Keys:** Review correct answers and explanations.
-- **Final Exam:** Evaluate knowledge across the curriculum.
-- **Pentest Resources:** Practice organizing authorized web security assessments.
 
 ## 🔐 Responsible Use
 
-FFUF is a powerful web security assessment tool. All examples and practical exercises in this academy are intended for:
+FFUF is a powerful web content discovery and fuzzing tool. All materials in this academy are intended for legitimate educational purposes and authorized security assessments.
 
-- Systems you own.
+Use the provided techniques only against:
+
+- Web applications you own.
 - Isolated training environments.
-- Authorized penetration testing engagements.
-- Explicitly permitted security assessments.
+- Authorized penetration testing targets.
+- Systems covered by explicit testing permission.
 
 Always verify authorization and scope before interacting with any target.
-
-Use controlled request rates, respect application limits, and avoid destructive or unauthorized testing. Discovering a resource does not automatically mean that it is vulnerable.
-
-Never use the material to access systems without permission.
-
-## 🌍 Open Source & Community
-
-FFUF Master Academy is an open-source educational project created to make practical web security learning more accessible.
-
-Students, developers, cybersecurity learners, web penetration testers, and security researchers are welcome to explore the material, suggest improvements, report issues, and contribute.
-
-If you find this project useful, consider giving the repository a ⭐.
 
 ## 🤝 Contributing
 
 Contributions are welcome!
 
-You can contribute by:
+You can help improve the academy by:
 
-- Improving technical documentation.
-- Creating practical lab exercises.
-- Reviewing FFUF command examples.
-- Adding diagrams and visual explanations.
-- Improving quizzes and learning materials.
-- Expanding wordlist and fuzzing references.
-- Reporting errors or suggesting improvements.
+- Enhancing technical documentation.
+- Creating new practical exercises.
+- Reviewing commands and examples.
+- Improving diagrams and visual explanations.
+- Expanding quizzes and assessment materials.
+- Reporting errors and suggesting improvements.
 
 Before contributing, please review:
 
@@ -314,32 +345,11 @@ Before contributing, please review:
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security Policy](SECURITY.md)
 
-## 🚀 Roadmap
+## 🌍 Open Source & Community
 
-### Current Release
+FFUF Master Academy is an open-source educational project built to make practical web security learning more accessible.
 
-- [x] Structured documentation
-- [x] FFUF Cheat Sheet
-- [x] Core learning curriculum
-- [x] FFUF architecture and technical documentation
-- [x] Advanced feature documentation
-- [x] Reference materials
-- [x] Hands-on labs
-- [x] Quizzes and answer keys
-- [x] Final examination
-- [x] Pentesting workflows and resources
-- [x] AI Learning Assistant
-
-### Future Improvements
-
-- [ ] Interactive documentation website
-- [ ] Additional advanced web fuzzing scenarios
-- [ ] More practical API security exercises
-- [ ] Expanded real-world assessment challenges
-- [ ] More visual diagrams and walkthroughs
-- [ ] Video-based lessons
-- [ ] Expanded automation examples
-- [ ] Additional learning resources
+If you find the project useful, consider giving the repository a ⭐ and contributing to its development.
 
 ## 📄 License
 
@@ -353,16 +363,16 @@ See [LICENSE](LICENSE) for details.
 
 **Mertcan Kayırıcı**
 
-Cybersecurity • Web Security • Open Source • Continuous Learning
+Cybersecurity · Web Security · Open Source · Continuous Learning
 
 🐙 [GitHub Profile](https://github.com/MertcanKayirici)
 
 ---
 
 <p align="center">
-  **Part of the Master Academy open-source cybersecurity education series.**
+  <strong>Part of the Master Academy open-source cybersecurity education series.</strong>
   <br><br>
-  Learn • Practice • Analyze • Verify
+  Learn · Practice · Understand · Master
   <br><br>
   Made with ❤️ for the cybersecurity community.
 </p>
