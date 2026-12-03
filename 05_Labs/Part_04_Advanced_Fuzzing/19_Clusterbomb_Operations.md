@@ -1,0 +1,1133 @@
+# Lab 19 — Clusterbomb Operations
+
+## 1. Lab Overview
+
+In this lab, you will learn how to use FFUF's Clusterbomb mode to test combinations of values from multiple wordlists.
+
+Clusterbomb is designed to generate combinations across multiple input sources.
+
+For example, imagine an API request containing two parameters:
+
+```text
+/api/search?category=CATEGORY&page=PAGE
+```
+
+You have two wordlists:
+
+- `categories.txt`
+- `page-values.txt`
+
+Clusterbomb combines every category value with every page value.
+
+If the first wordlist contains four entries and the second contains four entries, FFUF generates:
+
+\[
+4 \times 4 = 16
+\]
+
+combinations.
+
+This makes Clusterbomb useful when you need to investigate how an application responds to different combinations of request values.
+
+### Learning Objectives
+
+By the end of this lab, you should be able to:
+
+- Understand Clusterbomb mode.
+- Select Clusterbomb explicitly with `-mode clusterbomb`.
+- Use multiple wordlists in one request.
+- Assign custom keywords to wordlists.
+- Understand Cartesian product combinations.
+- Calculate the total number of generated requests.
+- Compare Clusterbomb with Pitchfork.
+- Apply Clusterbomb to URLs, headers, and request bodies.
+- Control request volume.
+- Analyze and filter responses.
+- Save and document results.
+
+### Lab Environment
+
+| Component | Value |
+|---|---|
+| Target | `http://127.0.0.1:8000` |
+| Tool | FFUF |
+| Operation mode | `clusterbomb` |
+| Main option | `-mode` |
+| Wordlist option | `-w` |
+| Target type | Local training application |
+
+**Authorization requirement:** Perform these exercises only against systems you own or have explicit permission to assess. Use small wordlists and controlled request rates.
+
+---
+
+## 2. Understanding Clusterbomb Mode
+
+Clusterbomb is an FFUF operation mode that combines entries from multiple wordlists.
+
+It generates the Cartesian product of the input lists.
+
+Consider two wordlists.
+
+**categories.txt**
+
+```text
+electronics
+books
+clothing
+```
+
+**page-values.txt**
+
+```text
+1
+2
+```
+
+The possible combinations are:
+
+| Request | CATEGORY | PAGE |
+|---|---|---|
+| 1 | electronics | 1 |
+| 2 | electronics | 2 |
+| 3 | books | 1 |
+| 4 | books | 2 |
+| 5 | clothing | 1 |
+| 6 | clothing | 2 |
+
+Every category is combined with every page value.
+
+### The Important Concept
+
+Clusterbomb does not pair entries only by their position.
+
+Instead, it generates all possible combinations.
+
+This behavior is useful when you want to investigate interactions between independent input values.
+
+---
+
+## 3. Understanding the Cartesian Product
+
+The mathematical concept behind Clusterbomb is the Cartesian product.
+
+Suppose you have two sets:
+
+\[
+A = \{a_1, a_2, a_3\}
+\]
+
+\[
+B = \{b_1, b_2\}
+\]
+
+Their Cartesian product is:
+
+\[
+A \times B
+\]
+
+The resulting combinations are:
+
+\[
+\{
+(a_1,b_1),
+(a_1,b_2),
+(a_2,b_1),
+(a_2,b_2),
+(a_3,b_1),
+(a_3,b_2)
+\}
+\]
+
+The total number of combinations is:
+
+\[
+|A \times B| = |A| \times |B|
+\]
+
+### Multiple Wordlists
+
+For three wordlists:
+
+\[
+N = L_1 \times L_2 \times L_3
+\]
+
+For four wordlists:
+
+\[
+N = L_1 \times L_2 \times L_3 \times L_4
+\]
+
+The general formula is:
+
+\[
+N = \prod_{i=1}^{k} L_i
+\]
+
+Where:
+
+- \(N\) is the total number of combinations.
+- \(k\) is the number of wordlists.
+- \(L_i\) is the number of entries in each wordlist.
+
+### Example
+
+| Wordlist | Entries |
+|---|---:|
+| Categories | 5 |
+| Pages | 4 |
+| Sort values | 3 |
+
+Calculation:
+
+\[
+N = 5 \times 4 \times 3
+\]
+
+\[
+N = 60
+\]
+
+FFUF generates 60 combinations in Clusterbomb mode.
+
+---
+
+## 4. Preparing the Environment
+
+Start the local training server.
+
+Navigate to:
+
+```bash
+cd ffuf-lab/server
+```
+
+Start the server.
+
+**Linux:**
+
+```bash
+python3 server.py
+```
+
+**Windows:**
+
+```powershell
+python server.py
+```
+
+Open another terminal and verify connectivity:
+
+```bash
+curl -i http://127.0.0.1:8000/
+```
+
+Return to the workspace:
+
+```bash
+cd ffuf-lab
+```
+
+Check the required wordlists:
+
+```text
+wordlists/
+├── categories.txt
+├── page-values.txt
+└── sort-values.txt
+```
+
+If these files do not exist, create them.
+
+### categories.txt
+
+```text
+electronics
+books
+clothing
+```
+
+### page-values.txt
+
+```text
+1
+2
+3
+```
+
+### sort-values.txt
+
+```text
+name
+date
+price
+```
+
+Each wordlist contains three entries.
+
+These small datasets make it easier to understand the generated combinations.
+
+---
+
+## 5. Establishing a Baseline
+
+Before using Clusterbomb, inspect the local API endpoint.
+
+Run:
+
+```bash
+curl -i http://127.0.0.1:8000/api/search
+```
+
+Now test a request containing two parameters:
+
+```bash
+curl -i "http://127.0.0.1:8000/api/search?category=electronics&page=1"
+```
+
+Record the response.
+
+| Metric | Observation |
+|---|---|
+| HTTP Status | Actual value |
+| Response Size | Actual value |
+| Response Body | Actual content |
+| Redirect | Actual behavior |
+| Category | `electronics` |
+| Page | `1` |
+
+### Why Establish a Baseline?
+
+The baseline provides a reference for comparing responses generated by Clusterbomb.
+
+Without a baseline, you may incorrectly interpret normal application responses as meaningful differences.
+
+**Local environment limitation:** The training server does not implement comprehensive query parameter validation. These requests demonstrate input combinations and response comparison, not guaranteed application-level parameter processing.
+
+---
+
+## 6. Your First Clusterbomb Command
+
+Use two wordlists in one FFUF command.
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc all
+```
+
+### Command Breakdown
+
+| Option | Description |
+|---|---|
+| `-mode clusterbomb` | Selects Clusterbomb mode explicitly. |
+| First `-w` | Loads the category wordlist. |
+| `CATEGORY` | Custom keyword for category values. |
+| Second `-w` | Loads the page wordlist. |
+| `PAGE` | Custom keyword for page values. |
+| `-u` | Defines the target URL. |
+| `-mc all` | Matches all HTTP status codes. |
+
+### What Happens?
+
+FFUF combines every category with every page value.
+
+With three entries in each wordlist:
+
+\[
+N = 3 \times 3 = 9
+\]
+
+Nine combinations are generated.
+
+Example requests:
+
+```text
+/api/search?category=electronics&page=1
+/api/search?category=electronics&page=2
+/api/search?category=electronics&page=3
+/api/search?category=books&page=1
+/api/search?category=books&page=2
+/api/search?category=books&page=3
+/api/search?category=clothing&page=1
+/api/search?category=clothing&page=2
+/api/search?category=clothing&page=3
+```
+
+The output order may depend on FFUF's processing and scheduling. The important point is that all combinations are tested.
+
+---
+
+## 7. Clusterbomb with Three Wordlists
+
+Clusterbomb can combine more than two wordlists.
+
+Consider this request:
+
+```text
+/api/search?category=CATEGORY&page=PAGE&sort=SORT
+```
+
+Use three wordlists:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -w wordlists/sort-values.txt:SORT \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE&sort=SORT" \
+  -mc all
+```
+
+### Calculate the Request Count
+
+Each wordlist contains three entries.
+
+\[
+N = 3 \times 3 \times 3
+\]
+
+\[
+N = 27
+\]
+
+FFUF generates 27 combinations.
+
+### Example Combination
+
+```text
+category=electronics&page=1&sort=name
+```
+
+Another combination:
+
+```text
+category=books&page=2&sort=date
+```
+
+Another:
+
+```text
+category=clothing&page=3&sort=price
+```
+
+Every possible combination is included.
+
+### Important Consideration
+
+Adding another wordlist increases the total number of requests multiplicatively.
+
+Before expanding a scan, calculate the expected number of combinations.
+
+---
+
+## 8. Clusterbomb with Different Request Components
+
+Clusterbomb is not limited to URL parameters.
+
+You can place custom keywords in different parts of an HTTP request.
+
+For example:
+
+- One wordlist supplies a query parameter.
+- Another wordlist supplies a custom HTTP header.
+
+Run:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/output-lab.txt:HEADER_VALUE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY" \
+  -H "X-Lab-Value: HEADER_VALUE" \
+  -mc all
+```
+
+### What Is Being Tested?
+
+| Input | Request Location |
+|---|---|
+| `CATEGORY` | URL query parameter |
+| `HEADER_VALUE` | HTTP request header |
+
+FFUF combines every category with every header value.
+
+### Why Is This Useful?
+
+Web applications may process information from multiple request components.
+
+Combining inputs can help investigate whether different values influence response behavior.
+
+However, a response difference does not automatically prove that the application uses or validates either value.
+
+---
+
+## 9. Clusterbomb with POST Request Bodies
+
+You can also use Clusterbomb with multiple values in a POST body.
+
+Example request:
+
+```http
+POST /api/search HTTP/1.1
+Host: 127.0.0.1:8000
+Content-Type: application/x-www-form-urlencoded
+
+category=electronics&page=1
+```
+
+FFUF command:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u http://127.0.0.1:8000/api/search \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "category=CATEGORY&page=PAGE" \
+  -mc all
+```
+
+### Request Construction
+
+| Component | Purpose |
+|---|---|
+| `-X POST` | Sends a POST request. |
+| `-H` | Defines the Content-Type header. |
+| `-d` | Defines the request body. |
+| `CATEGORY` | Replaces the category value. |
+| `PAGE` | Replaces the page value. |
+
+### Important Limitation
+
+The local training server does not implement general-purpose POST parameter processing.
+
+This exercise demonstrates how Clusterbomb constructs multiple POST body combinations. It does not guarantee that the application processes those parameters.
+
+---
+
+## 10. Clusterbomb vs Pitchfork
+
+Both Clusterbomb and Pitchfork support multiple wordlists, but they generate requests differently.
+
+### Clusterbomb
+
+Every entry from one wordlist is combined with every entry from the other wordlists.
+
+Example:
+
+**Wordlist A**
+
+```text
+alpha
+beta
+gamma
+```
+
+**Wordlist B**
+
+```text
+1
+2
+3
+```
+
+Clusterbomb generates:
+
+| Request | A | B |
+|---|---|---|
+| 1 | alpha | 1 |
+| 2 | alpha | 2 |
+| 3 | alpha | 3 |
+| 4 | beta | 1 |
+| 5 | beta | 2 |
+| 6 | beta | 3 |
+| 7 | gamma | 1 |
+| 8 | gamma | 2 |
+| 9 | gamma | 3 |
+
+Total:
+
+\[
+3 \times 3 = 9
+\]
+
+### Pitchfork
+
+Pitchfork pairs entries by their position.
+
+| Request | A | B |
+|---|---|---|
+| 1 | alpha | 1 |
+| 2 | beta | 2 |
+| 3 | gamma | 3 |
+
+Total:
+
+\[
+3
+\]
+
+### Comparison
+
+| Feature | Clusterbomb | Pitchfork |
+|---|---|---|
+| Combination | All possible combinations | Position-based pairing |
+| Wordlist relationship | Independent combinations | Corresponding entries |
+| Request count | Product of list sizes | Based on available paired entries |
+| Best use case | Exploring combinations | Testing related input pairs |
+
+You will explore Pitchfork in Lab 20.
+
+---
+
+## 11. Understanding Request Volume
+
+Clusterbomb can produce a large number of requests.
+
+Consider three wordlists:
+
+| Wordlist | Entries |
+|---|---:|
+| Categories | 100 |
+| Pages | 50 |
+| Sort values | 10 |
+
+The total number of combinations is:
+
+\[
+N = 100 \times 50 \times 10
+\]
+
+\[
+N = 50,000
+\]
+
+This means 50,000 requests may be generated.
+
+### Example with Four Wordlists
+
+| Wordlist | Entries |
+|---|---:|
+| Categories | 20 |
+| Pages | 10 |
+| Sort values | 5 |
+| Parameters | 8 |
+
+Calculation:
+
+\[
+N = 20 \times 10 \times 5 \times 8
+\]
+
+\[
+N = 8,000
+\]
+
+### Why Does This Matter?
+
+Large combination sets can:
+
+- Increase scan duration.
+- Generate substantial traffic.
+- Consume server resources.
+- Trigger rate limits.
+- Make result analysis more difficult.
+
+Always estimate the workload before starting.
+
+---
+
+## 12. Controlling Clusterbomb Request Rates
+
+FFUF provides options for controlling request execution.
+
+### Using `-rate`
+
+The `-rate` option controls the maximum number of requests per second.
+
+Example:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -rate 5 \
+  -mc all
+```
+
+### Using `-t`
+
+The `-t` option controls the number of concurrent threads.
+
+Example:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -t 5 \
+  -mc all
+```
+
+### Difference Between `-rate` and `-t`
+
+| Option | Controls |
+|---|---|
+| `-rate` | Maximum request rate per second. |
+| `-t` | Number of concurrent threads. |
+
+These options control different aspects of execution.
+
+A high thread count does not automatically mean that the target will receive exactly that many requests per second.
+
+### Recommended Workflow
+
+1. Begin with small wordlists.
+2. Calculate the expected combinations.
+3. Set a conservative request rate.
+4. Monitor the target.
+5. Increase the workload only when justified.
+6. Stop if the target becomes unstable.
+
+---
+
+## 13. Matching and Filtering Clusterbomb Results
+
+Clusterbomb can generate many responses.
+
+Use FFUF matchers and filters to organize the output.
+
+### Match All Status Codes
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc all
+```
+
+### Match Selected Status Codes
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc 200,301,302,400,403,404,500
+```
+
+### Filter a Known Response Size
+
+Suppose your baseline response size is 1200 bytes.
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc all \
+  -fs 1200
+```
+
+The response size is illustrative. Measure the actual baseline first.
+
+### Important Considerations
+
+- Filtering may hide useful results.
+- A different response size does not prove that a parameter was processed.
+- Identical responses may still represent different requests.
+- Generic application responses can produce misleading output.
+
+Always inspect representative responses manually.
+
+---
+
+## 14. Saving Clusterbomb Results
+
+Save the results in JSON format.
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc all \
+  -o results/clusterbomb-results.json \
+  -of json
+```
+
+Inspect the output.
+
+**Linux:**
+
+```bash
+cat results/clusterbomb-results.json
+```
+
+**Windows PowerShell:**
+
+```powershell
+Get-Content results/clusterbomb-results.json
+```
+
+### Documenting Results
+
+| Test | Category | Page | Status | Observation |
+|---|---|---|---|---|
+| 1 | electronics | 1 | Actual value | Record behavior |
+| 2 | electronics | 2 | Actual value | Record behavior |
+| 3 | books | 1 | Actual value | Record behavior |
+| 4 | books | 2 | Actual value | Record behavior |
+
+Replace illustrative values with your actual observations.
+
+### What Should You Record?
+
+- Wordlists used.
+- Custom keywords.
+- Operation mode.
+- Expected combination count.
+- Actual result count.
+- HTTP status codes.
+- Response sizes.
+- Interesting response differences.
+- Manual verification results.
+
+---
+
+## 15. Common Mistakes
+
+| Mistake | Why It Is a Problem | Recommended Action |
+|---|---|---|
+| Assuming entries are paired by position | Clusterbomb generates all combinations. | Use Pitchfork for positional pairing. |
+| Forgetting `-mode clusterbomb` | The intended operation mode may not be explicit. | Specify the mode in important workflows. |
+| Using the same keyword for different inputs | Input locations become ambiguous. | Assign distinct custom keywords. |
+| Ignoring the combination count | Request volume may become unexpectedly large. | Calculate the product of list sizes. |
+| Starting with large wordlists | The scan can generate excessive traffic. | Begin with small datasets. |
+| Ignoring response baselines | Normal responses may appear interesting. | Establish a baseline first. |
+| Filtering without measuring responses | Useful results may be hidden. | Measure before applying filters. |
+| Assuming every response is meaningful | Generic responses may not indicate input processing. | Verify representative requests manually. |
+| Confusing `-rate` and `-t` | They control different execution properties. | Understand each option separately. |
+| Ignoring authorization | Uncontrolled fuzzing can affect other systems. | Test only authorized targets. |
+
+---
+
+## 16. Practical Exercises
+
+Complete these exercises using the local training environment.
+
+### Exercise 1 — Create Two Wordlists
+
+Create or inspect:
+
+```text
+wordlists/categories.txt
+```
+
+Example contents:
+
+```text
+electronics
+books
+clothing
+```
+
+Create or inspect:
+
+```text
+wordlists/page-values.txt
+```
+
+Example contents:
+
+```text
+1
+2
+3
+```
+
+Tasks:
+
+- Count the entries in each file.
+- Identify the custom keyword for each wordlist.
+- Calculate the expected number of combinations.
+
+### Exercise 2 — Run Your First Clusterbomb Scan
+
+Run:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc all
+```
+
+Tasks:
+
+- Identify both wordlists.
+- Identify both custom keywords.
+- Calculate the expected combination count.
+- Record the response characteristics.
+
+### Exercise 3 — Add a Third Wordlist
+
+Create:
+
+```text
+wordlists/sort-values.txt
+```
+
+Add:
+
+```text
+name
+date
+price
+```
+
+Run:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -w wordlists/sort-values.txt:SORT \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE&sort=SORT" \
+  -mc all
+```
+
+Tasks:
+
+- Identify all three input sources.
+- Calculate the expected number of combinations.
+- Explain how the third wordlist changes the workload.
+
+### Exercise 4 — Compare Clusterbomb with Pitchfork
+
+Use two small wordlists:
+
+**first.txt**
+
+```text
+alpha
+beta
+gamma
+```
+
+**second.txt**
+
+```text
+1
+2
+3
+```
+
+Run the same request using Clusterbomb:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/first.txt:FIRST \
+  -w wordlists/second.txt:SECOND \
+  -u "http://127.0.0.1:8000/api/search?first=FIRST&second=SECOND" \
+  -mc all
+```
+
+Tasks:
+
+- Calculate the expected request count.
+- Write down the possible combinations.
+- Explain how Pitchfork would differ.
+- Do not assume that the two modes generate the same number of requests.
+
+### Exercise 5 — Use Clusterbomb in a POST Body
+
+Run:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u http://127.0.0.1:8000/api/search \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "category=CATEGORY&page=PAGE" \
+  -mc all
+```
+
+Tasks:
+
+- Identify the request method.
+- Identify the request body.
+- Explain how the two values are combined.
+- Record the response characteristics.
+
+### Exercise 6 — Combine a Header and a Query Parameter
+
+Run:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/output-lab.txt:HEADER_VALUE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY" \
+  -H "X-Lab-Value: HEADER_VALUE" \
+  -mc all
+```
+
+Tasks:
+
+- Identify the two input locations.
+- Explain how FFUF replaces both keywords.
+- Record response differences.
+
+### Exercise 7 — Control Request Volume
+
+Run a small Clusterbomb scan with:
+
+```bash
+-rate 5
+```
+
+Repeat with:
+
+```bash
+-t 5
+```
+
+Tasks:
+
+- Explain the difference between request rate and concurrency.
+- Record the expected combination count.
+- Explain why controlling request volume is important.
+
+### Exercise 8 — Save JSON Results
+
+Run:
+
+```bash
+ffuf \
+  -mode clusterbomb \
+  -w wordlists/categories.txt:CATEGORY \
+  -w wordlists/page-values.txt:PAGE \
+  -u "http://127.0.0.1:8000/api/search?category=CATEGORY&page=PAGE" \
+  -mc all \
+  -o results/clusterbomb-results.json \
+  -of json
+```
+
+Tasks:
+
+- Verify that the JSON file was created.
+- Inspect the generated results.
+- Document interesting responses.
+- Explain why manual verification is necessary.
+
+---
+
+## 17. Knowledge Check
+
+Answer these questions before continuing.
+
+**Q1.** What is Clusterbomb mode?
+
+**Q2.** What is the Cartesian product?
+
+**Q3.** How does FFUF combine two wordlists in Clusterbomb mode?
+
+**Q4.** What is the formula for calculating the number of combinations?
+
+**Q5.** How many combinations are generated by wordlists containing 5, 10, and 4 entries?
+
+**Q6.** What happens when another wordlist is added?
+
+**Q7.** What is the difference between Clusterbomb and Pitchfork?
+
+**Q8.** Can Clusterbomb use keywords in different HTTP request components?
+
+**Q9.** What does `-mode clusterbomb` do?
+
+**Q10.** Why should you calculate request volume before starting a scan?
+
+**Q11.** What is the difference between `-rate` and `-t`?
+
+**Q12.** Why is manual verification important after Clusterbomb fuzzing?
+
+---
+
+## 18. Completion Checklist
+
+- [ ] Started the local training server.
+- [ ] Reviewed the required wordlists.
+- [ ] Understood Clusterbomb mode.
+- [ ] Understood Cartesian product combinations.
+- [ ] Used `-mode clusterbomb`.
+- [ ] Used multiple `-w` arguments.
+- [ ] Assigned custom keywords.
+- [ ] Fuzzed multiple query parameters.
+- [ ] Used three wordlists in one request.
+- [ ] Combined a header and query parameter.
+- [ ] Used Clusterbomb in a POST request body.
+- [ ] Calculated the expected request count.
+- [ ] Compared Clusterbomb with Pitchfork.
+- [ ] Controlled request volume.
+- [ ] Applied response matching and filtering.
+- [ ] Saved JSON results.
+- [ ] Documented observations.
+- [ ] Completed practical exercises.
+- [ ] Completed the knowledge check.
+
+---
+
+## 19. Related Labs
+
+| Lab | Topic | Connection |
+|---|---|---|
+| Lab 18 | Multiple Wordlist Fuzzing | Introduces multiple input sources. |
+| Lab 20 | Pitchfork Operations | Explores positional input pairing. |
+| Lab 21 | Sniper Operations | Explores individual input positions. |
+| Lab 22 | Advanced Matching and Filtering | Develops response analysis. |
+| Lab 23 | Autocalibration | Explores automatic response calibration. |
+| Lab 25 | Encoding and Payload Transformation | Introduces input transformation. |
+
+---
+
+## 20. Official Resources
+
+- [FFUF GitHub Repository](https://github.com/ffuf/ffuf)
+- [FFUF Official Wiki](https://github.com/ffuf/ffuf/wiki)
+- [FFUF CLI Flags Reference](https://github.com/ffuf/ffuf/wiki/CLI-flags)
+- [FFUF Changelog](https://github.com/ffuf/ffuf/blob/master/CHANGELOG.md)
+- [SecLists Wordlists](https://github.com/danielmiessler/SecLists)
+
+---
+
+<p align="center">
+  <strong>FFUF Master Academy</strong><br>
+  Lab 19 — Clusterbomb Operations<br>
+  <em>Learn. Practice. Analyze. Improve.</em>
+</p>
